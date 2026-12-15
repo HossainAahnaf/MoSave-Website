@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoSave is a household finance mentor for students and roommates. Track shared spending, test what-if scenarios, and learn money skills with Mo, an AI mentor.">
+  <title>MoSave | The AI household finance mentor</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Bootstrap and Bootstrap Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: Montserrat for headings, Inter for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- My styles (loaded last so they customize Bootstrap) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar (Bootstrap component) -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md navbar-dark">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html">
+          <span class="logo-mo">Mo</span><span class="logo-save">Save</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: tagline on the left, phone mockup on the right -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7 hero-text">
+            <h1>Save Smarter. <span class="hero-line2">Live Better.</span></h1>
+            <p class="intro">MoSave is a household finance mentor for students and roommates. Track shared spending, see where it's heading, and learn money skills from Mo, an AI mentor who explains things in plain English.</p>
+            <div class="button-row">
+              <a class="button button-green" href="#simulator">Try the simulator</a>
+              <a class="button button-outline" href="features.html">See all features</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <!-- Phone mockup built with HTML and CSS (based on my Figma design) -->
+            <div class="phone">
+              <div class="phone-screen">
+                <p class="phone-welcome">Welcome back, Amy!</p>
+                <div class="phone-card">
+                  <p class="phone-label">Current balance</p>
+                  <p class="phone-balance">$1,240</p>
+                  <div class="bar"><div class="bar-fill fill-56"></div></div>
+                  <p class="phone-goal">Emergency fund: $840 of $1,500</p>
+                </div>
+                <p class="phone-heading">Recent transactions</p>
+                <ul class="phone-list">
+                  <li><span>Trader Joe's</span><span>-$185.40</span></li>
+                  <li><span>Utilities</span><span>-$132.75</span></li>
+                  <li><span>MetroCard top-up</span><span>-$68.95</span></li>
+                </ul>
+                <div class="phone-dock">
+                  <span></span><span class="dock-main"></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What-if simulator -->
+    <section class="simulator" id="simulator">
+      <div class="container">
+        <h2>What if rent goes up next month?</h2>
+        <p class="sim-intro">This is MoSave's what-if simulator. Change any number or pick a scenario. Each month it subtracts rent and other costs from your income, adds what's left to your savings, and shows where you'd be in six months.</p>
+
+        <div class="row g-4 g-lg-5 sim-row">
+          <!-- Inputs -->
+          <div class="col-lg-5">
+            <div class="sim-form">
+              <!-- Bootstrap grid inside the form: two inputs per row -->
+              <div class="row g-3 sim-inputs">
+                <div class="col-6">
+                  <label for="sim-income">Monthly income ($)</label>
+                  <input id="sim-income" type="number" min="0" value="1800">
+                </div>
+                <div class="col-6">
+                  <label for="sim-rent">Rent / housing ($)</label>
+                  <input id="sim-rent" type="number" min="0" value="750">
+                </div>
+                <div class="col-6">
+                  <label for="sim-other">Other costs ($)</label>
+                  <input id="sim-other" type="number" min="0" value="500">
+                </div>
+                <div class="col-6">
+                  <label for="sim-savings">Savings today ($)</label>
+                  <input id="sim-savings" type="number" min="0" value="1200">
+                </div>
+                <div class="col-6">
+                  <label for="sim-goal">Savings goal ($)</label>
+                  <input id="sim-goal" type="number" min="0" value="5000">
+                </div>
+              </div>
+
+              <label for="sim-scenario">Scenario</label>
+              <select id="sim-scenario">
+                <option value="none">No surprises</option>
+                <option value="rent" selected>Rent goes up 12%</option>
+                <option value="job">Lose most income for 2 months</option>
+                <option value="medical">$350 medical bill in month 2</option>
+                <option value="gig">Gig income from month 3</option>
+              </select>
+
+              <button class="button button-green" id="sim-button" type="button">Run the simulation</button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="col-lg-7">
+            <div class="chart">
+              <div class="chart-plot">
+                <div class="goal-line" id="goal-line"><span id="goal-label">Goal</span></div>
+                <div class="chart-bar" id="bar0"></div>
+                <div class="chart-bar" id="bar1"></div>
+                <div class="chart-bar" id="bar2"></div>
+                <div class="chart-bar" id="bar3"></div>
+                <div class="chart-bar" id="bar4"></div>
+                <div class="chart-bar" id="bar5"></div>
+                <div class="chart-bar" id="bar6"></div>
+              </div>
+              <div class="chart-labels">
+                <p><span id="val0">$0</span>Now</p>
+                <p><span id="val1">$0</span><span class="month-word">Month </span>1</p>
+                <p><span id="val2">$0</span><span class="month-word">Month </span>2</p>
+                <p><span id="val3">$0</span><span class="month-word">Month </span>3</p>
+                <p><span id="val4">$0</span><span class="month-word">Month </span>4</p>
+                <p><span id="val5">$0</span><span class="month-word">Month </span>5</p>
+                <p><span id="val6">$0</span><span class="month-word">Month </span>6</p>
+              </div>
+            </div>
+            <p class="sim-headline" id="sim-headline"></p>
+            <p class="sim-tip" id="sim-tip"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature overview -->
+    <section class="overview">
+      <div class="container">
+        <h2>Everything a shared household needs</h2>
+        <p class="section-intro">MoSave is built around households, not just individuals, because most students split rent, groceries and utilities with someone.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-house-heart icon-blue"></i>
+              <h3>Household dashboard</h3>
+              <p>One balance, shared goals and every roommate's expenses in one place.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-bar-chart-line icon-green"></i>
+              <h3>Spending insights</h3>
+              <p>Month-by-month income, spending and savings, broken down by category.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-chat-dots icon-blue"></i>
+              <h3>Chat with Mo</h3>
+              <p>Ask your AI mentor why spending jumped or whether you're on track.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-sliders icon-green"></i>
+              <h3>What-if simulator</h3>
+              <p>Test rent hikes, job changes and surprise bills before they happen.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-mortarboard icon-blue"></i>
+              <h3>Micro-lessons</h3>
+              <p>Five-minute lessons and quizzes triggered by what you actually spend.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="overview-item">
+              <i class="bi bi-receipt icon-green"></i>
+              <h3>Automatic receipts</h3>
+              <p>Order something online and the total gets added to your expenses for you.</p>
+            </div>
+          </div>
+        </div>
+        <p class="more-link"><a class="text-link" href="features.html">See how each feature works</a></p>
+      </div>
+    </section>
+
+    <!-- Why it matters: real data -->
+    <section class="why">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <p class="stat-number">37%</p>
+            <p class="stat-text">of U.S. adults said they wouldn't cover a surprise $400 expense with cash or its equivalent.</p>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <p class="stat-number">4 in 10</p>
+            <p class="stat-text">adults earning under $50,000 couldn't cover even a $100 emergency from savings alone.</p>
+          </div>
+          <div class="col-lg-6">
+            <h2>Why MoSave exists</h2>
+            <p>A small surprise bill shouldn't turn into credit card debt. MoSave makes the next six months visible and teaches the habits that build a cushion, starting with the money you already have.</p>
+            <p class="source">Source: Federal Reserve Board, <a href="https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm" target="_blank">Economic Well-Being of U.S. Households in 2025</a> (May 2026).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2>Financial literacy designed for the TikTok generation.</h2>
+        <a class="button button-green" href="about.html#contact">Get early access</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo logo-small" href="index.html"><span class="logo-mo">Mo</span><span class="logo-save">Save</span></a>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+      <p class="footer-note">&copy; 2026 MoSave. MoSave is not a bank and never holds your money.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap (for the navbar menu), jQuery, then my script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
